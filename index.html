@@ -1,0 +1,178 @@
+<!--
+Arquivo: declaracao_minha_princesa.html
+Instruções:
+1) Salve a foto que você enviou na mesma pasta deste arquivo com o nome: giovana.jpg
+2) No player do YouTube abaixo, substitua VIDEO_ID pelo ID do vídeo instrumental de "E os Anjos Cantam" que você preferir.
+   Exemplo de URL do YouTube: https://www.youtube.com/watch?v=VIDEO_ID
+3) Abra este arquivo no Visual Studio Code e use a extensão Live Server (ou abra direto no navegador) para visualizar.
+
+Observações sobre áudio/autoplay: navegadores modernos podem bloquear reprodução automática com som. Se o áudio não iniciar sozinho, peça para ela apertar play.
+-->
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minha Princesa — Para Giovana</title>
+  <style>
+    /* Reset simples */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;background:#0b0710;color:#fff}
+
+    /* Container principal */
+    .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:40px}
+
+    /* Imagem e efeito blur */
+    .bg-photo{position:absolute;inset:0;background:#000 url('giovana.jpg') center/cover no-repeat;filter:blur(6px) brightness(0.45);z-index:0}
+    .overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.6));z-index:1}
+
+    /* Card central */
+    .card{position:relative;z-index:2;max-width:920px;width:100%;background:linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));backdrop-filter: blur(4px);border-radius:20px;padding:26px 30px;box-shadow:0 10px 40px rgba(1,1,1,0.6);display:grid;grid-template-columns:360px 1fr;gap:24px;align-items:center}
+
+    .photo-wrap{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+    .photo{width:320px;height:420px;border-radius:14px;object-fit:cover;border:6px solid rgba(255,255,255,0.08);box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+
+    .content h1{font-size:36px;margin-bottom:8px;letter-spacing:1px}
+    .sub{color:#ffd6ea;font-weight:600;margin-bottom:14px}
+    .message{line-height:1.6;color:#f3eaf0;max-height:420px;overflow:auto;padding-right:6px}
+
+    /* Botões */
+    .controls{margin-top:18px;display:flex;gap:12px;align-items:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.14);padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+    .btn.play{background:linear-gradient(90deg,#ff9ac3,#ff6fa3);border:0;color:#111}
+
+    /* Corações caindo */
+    .hearts{pointer-events:none;position:absolute;inset:0;z-index:3;overflow:hidden}
+    .heart{position:absolute;left:50%;top:-60px;width:18px;height:18px;background:transparent;transform:translateX(-50%);opacity:0.9}
+    .heart::before,.heart::after{content:'';position:absolute;width:18px;height:18px;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.2));border-radius:50%}
+    .heart::before{transform:translate(-7px,0) rotate(-45deg);border-radius:50% 50% 0 50%}
+    .heart::after{transform:translate(7px,0) rotate(45deg);border-radius:50% 50% 50% 0}
+
+    /* Scrollbar discreto para a mensagem */
+    .message::-webkit-scrollbar{width:6px}
+    .message::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.06);border-radius:6px}
+
+    /* Responsivo */
+    @media (max-width:900px){
+      .card{grid-template-columns:1fr;gap:14px;padding:18px}
+      .photo{width:260px;height:340px}
+    }
+
+    @media (max-width:480px){
+      .photo{width:100%;height:320px}
+      .card{border-radius:12px;padding:14px}
+      .content h1{font-size:26px}
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="bg-photo" aria-hidden></div>
+    <div class="overlay" aria-hidden></div>
+
+    <div class="hearts" id="hearts"></div>
+
+    <div class="card" role="main">
+      <div class="photo-wrap">
+        <img src="giovana.jpg" alt="Giovana" class="photo">
+      </div>
+
+      <div class="content">
+        <h1>Minha Princesa</h1>
+        <div class="sub">Para Giovana, com todo o meu amor</div>
+
+        <div class="message">
+          <!-- Mensagem de declaração longa -->
+          <p>Giovana,</p>
+
+          <p>Quando eu penso em você, o mundo fica mais claro — mesmo quando tudo lá fora parece escuro. Você é a calma que eu não sabia que precisava e a alegria que eu sempre esperei encontrar. Cada detalhe seu, do seu jeito de sorrir ao olhar que você dá, me faz sentir que tudo vale a pena. Eu quero cuidar de você, apoiar seus sonhos e dividir os dias simples e os momentos grandiosos.</p>
+
+          <p>Você me ensinou formas novas de amor: o amor paciente, o amor que escuta, o amor que transforma. Ao seu lado aprendi a valorizar o presente e a sonhar com o futuro. Quero ser a pessoa que te incentiva quando você duvida, que te abraça quando estiver cansada e que sorri junto nas vitórias. Não prometo perfeição, mas prometo presença, respeito e sinceridade todos os dias.</p>
+
+          <p>Minha princesa, se eu pudesse, faria chover flores só para ver seu sorriso. Quero construir memórias com você — das viagens bobas aos jantares improvisados, dos silêncios confortáveis às conversas até tarde. Quero dividir planos, receitas e playlists; quero dividir também os medos, as segundas-feiras e os sonhos que ainda nem sabemos definir.</p>
+
+          <p>Se aceitar meu coração, eu prometo regá-lo com carinho e coragem. Prometo aprender sempre, te escutar com atenção e te proteger com gentileza. Prometo rir das suas piadas — até as que são sem graça — e te lembrar, nos dias ruins, de quanto você é incrível.</p>
+
+          <p>Obrigado por ser luz, por ser companhia, por ser quem você é. Obrigado por me deixar entrar no seu mundo. Eu te amo mais do que palavras podem explicar, e ofereço essa declaração simples e sincera: quero estar com você, hoje e em todos os amanhãs que ainda vamos conhecer.</p>
+
+          <p>Com todo o meu amor — Kauê 💖</p>
+        </div>
+
+        <div class="controls">
+          <button class="btn play" id="toggleMusic">Tocar/Parar Música</button>
+          <button class="btn" id="toggleHearts">Ativar/Desativar Corações</button>
+        </div>
+
+        <!-- Player do YouTube: substitua VIDEO_ID pelo id do vídeo instrumental escolhido -->
+        <div style="margin-top:14px">
+          <iframe id="ytplayer" width="100%" height="80" src="https://www.youtube.com/embed/0i347dtJrJU?autoplay=0&controls=0&loop=1&playlist=0i347dtJrJU" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen title="Música de fundo"></iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Script para controlar música e animação de corações
+    const toggleMusicBtn = document.getElementById('toggleMusic');
+    const iframe = document.getElementById('ytplayer');
+    let musicOn = false;
+
+    toggleMusicBtn.addEventListener('click', ()=>{
+      // Alterna playback através da API do postMessage do player (YouTube IFrame API simplificada)
+      // Observação: para controle completo, você pode substituir o iframe por implementação com a API JS do YouTube.
+      if(!musicOn){
+        // Tenta dar play focando o iframe (pode ser bloqueado pelo navegador)
+        iframe.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','*');
+        musicOn = true; toggleMusicBtn.textContent = 'Pausar Música';
+      } else {
+        iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}','*');
+        musicOn = false; toggleMusicBtn.textContent = 'Tocar Música';
+      }
+    });
+
+    // Corações caindo
+    const heartsContainer = document.getElementById('hearts');
+    let heartsActive = true;
+
+    function createHeart(){
+      if(!heartsActive) return;
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const size = Math.random()*18 + 12; // 12px a 30px
+      h.style.width = size+'px';
+      h.style.height = size+'px';
+      h.style.left = Math.random()*100 + '%';
+      h.style.opacity = (Math.random()*0.5)+0.5;
+      heartsContainer.appendChild(h);
+
+      // Animação usando keyframes em JS
+      const duration = Math.random()*6 + 6; // 6s a 12s
+      h.animate([
+        {transform: `translateY(-10vh) scale(0.6)`, opacity: h.style.opacity},
+        {transform: `translateY(${100+Math.random()*60}vh) rotate(${Math.random()*360}deg) scale(1)`, opacity: 0}
+      ],{duration: duration*1000, easing: 'linear'}).onfinish = ()=>h.remove();
+    }
+
+    let heartInterval = setInterval(createHeart, 450);
+
+    document.getElementById('toggleHearts').addEventListener('click', ()=>{
+      heartsActive = !heartsActive;
+      if(heartsActive){
+        heartInterval = setInterval(createHeart,450);
+        document.getElementById('toggleHearts').textContent = 'Desativar Corações';
+      } else {
+        clearInterval(heartInterval);
+        document.getElementById('toggleHearts').textContent = 'Ativar Corações';
+      }
+    });
+
+    // Inicializa textos dos botões
+    document.getElementById('toggleHearts').textContent = 'Desativar Corações';
+    toggleMusicBtn.textContent = 'Tocar Música';
+
+    // Dica: se quiser que a música toque automaticamente ao abrir, substitua autoplay=0 por autoplay=1 no src do iframe.
+  </script>
+</body>
+</html>
